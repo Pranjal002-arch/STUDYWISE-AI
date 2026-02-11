@@ -10,6 +10,7 @@ import PerformanceChart from './components/performance-chart';
 import Recommendations from './components/recommendations';
 import { Button } from '@/components/ui/button';
 import semesterSubjects from '@/lib/subjects';
+import Link from 'next/link';
 
 type DashboardPageProps = {
   searchParams?: {
@@ -107,8 +108,11 @@ export default function DashboardPage({ searchParams }: DashboardPageProps) {
               key={subject}
               variant="outline"
               className="transform transition-transform hover:scale-105"
+              asChild
             >
-              {subject}
+              <Link href={`/dashboard/subject/${encodeURIComponent(subject)}`}>
+                {subject}
+              </Link>
             </Button>
           ))}
         </CardContent>
