@@ -30,53 +30,41 @@ export default function DashboardPage({ searchParams }: DashboardPageProps) {
       {/* Performance Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Current Subject
-            </CardTitle>
-            <Book className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">Data Structures</div>
-            <p className="text-xs text-muted-foreground">Semester 3</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Weakest Subject
-            </CardTitle>
-            <TrendingDown className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">Compiler Design</div>
-            <p className="text-xs text-muted-foreground">Performance: 45%</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Interview Readiness
-            </CardTitle>
-            <BrainCircuit className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">78%</div>
-            <p className="text-xs text-muted-foreground">
-              Based on recent AI mock interviews
+          <CardContent className="flex aspect-square flex-col items-center justify-center p-4 text-center">
+            <Book className="h-8 w-8 text-muted-foreground" />
+            <p className="mt-4 text-sm font-medium">Current Subject</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold"
+              title="Data Structures"
+            >
+              Data Structures
             </p>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Subjects Completed
-            </CardTitle>
-            <BarChart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">12</div>
-            <p className="text-xs text-muted-foreground">Across all semesters</p>
+          <CardContent className="flex aspect-square flex-col items-center justify-center p-4 text-center">
+            <TrendingDown className="h-8 w-8 text-destructive" />
+            <p className="mt-4 text-sm font-medium">Weakest Subject</p>
+            <p
+              className="mt-1 truncate text-2xl font-bold"
+              title="Compiler Design"
+            >
+              Compiler Design
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex aspect-square flex-col items-center justify-center p-4 text-center">
+            <BrainCircuit className="h-8 w-8 text-primary" />
+            <p className="mt-4 text-sm font-medium">Interview Readiness</p>
+            <p className="mt-1 text-2xl font-bold">78%</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex aspect-square flex-col items-center justify-center p-4 text-center">
+            <BarChart className="h-8 w-8 text-muted-foreground" />
+            <p className="mt-4 text-sm font-medium">Subjects Completed</p>
+            <p className="mt-1 text-2xl font-bold">12</p>
           </CardContent>
         </Card>
       </div>
