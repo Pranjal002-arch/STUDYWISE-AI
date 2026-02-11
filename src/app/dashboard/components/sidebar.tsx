@@ -8,7 +8,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -22,6 +21,7 @@ import {
   GraduationCap,
   Settings,
   ChevronRight,
+  Compass,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -40,6 +40,7 @@ export default function DashboardSidebar() {
   const searchParams = useSearchParams();
   const currentSemester = searchParams.get('semester') || '1';
   const [academicsOpen, setAcademicsOpen] = useState(false);
+  const [aiToolsOpen, setAiToolsOpen] = useState(false);
 
   const handleSemesterChange = (semester: string) => {
     const params = new URLSearchParams(searchParams);
@@ -101,42 +102,73 @@ export default function DashboardSidebar() {
         </SidebarMenu>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="flex items-center gap-2">
-            <Sparkles />
-            AI Tools
-          </SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={isActive('/dashboard/chatbot')}
-                tooltip="AI Chatbot"
-              >
-                <Link
-                  href={`/dashboard/chatbot?${searchParams.toString()}`}
-                  className="w-full"
-                >
-                  <MessageSquare />
-                  <span>AI Chatbot</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={isActive('/dashboard/interview')}
-                tooltip="Interview Readiness"
-              >
-                <Link
-                  href={`/dashboard/interview?${searchParams.toString()}`}
-                  className="w-full"
-                >
+          <Collapsible open={aiToolsOpen} onOpenChange={setAiToolsOpen}>
+            <CollapsibleTrigger asChild>
+              <SidebarMenuButton className="w-full justify-between">
+                <div className="flex items-center gap-2">
                   <Sparkles />
-                  <span>Interview Readiness</span>
-                </Link>
+                  <span>AI Tools</span>
+                </div>
+                <ChevronRight
+                  className={cn(
+                    'h-4 w-4 transition-transform',
+                    aiToolsOpen && 'rotate-90'
+                  )}
+                />
               </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div className="pl-7 pt-1">
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive('/dashboard/ai-tools')}
+                      tooltip="Explore AI Tools"
+                    >
+                      <Link
+                        href={`/dashboard/ai-tools?${searchParams.toString()}`}
+                        className="w-full"
+                      >
+                        <Compass />
+                        <span>Explore Tools</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive('/dashboard/chatbot')}
+                      tooltip="AI Chatbot"
+                    >
+                      <Link
+                        href={`/dashboard/chatbot?${searchParams.toString()}`}
+                        className="w-full"
+                      >
+                        <MessageSquare />
+                        <span>AI Chatbot</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive('/dashboard/interview')}
+                      tooltip="Interview Readiness"
+                    >
+                      <Link
+                        href={`/dashboard/interview?${searchParams.toString()}`}
+                        className="w-full"
+                      >
+                        <Sparkles />
+                        <span>Interview Readiness</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
         </SidebarGroup>
 
         <SidebarGroup>
@@ -158,7 +190,7 @@ export default function DashboardSidebar() {
             <CollapsibleContent>
               <div className="pl-7 pt-1">
                 <SidebarMenu>
-                  {Object.keys(semesterSubjects).map(sem => (
+                  {Object.keys(semesterSubjects).map((sem) => (
                     <SidebarMenuItem key={sem}>
                       <SidebarMenuButton
                         onClick={() => handleSemesterChange(sem)}
