@@ -45,14 +45,14 @@ export default function DashboardSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-3 p-2">
-          <BrainCircuit className="h-8 w-8 text-primary" />
-          <div className="text-2xl font-bold text-sidebar-foreground">
+        <div className="flex items-center gap-3 p-4">
+          <BrainCircuit className="h-10 w-10 text-primary" />
+          <div className="text-2xl font-bold tracking-tighter text-sidebar-foreground">
             StudyWise
           </div>
         </div>
       </SidebarHeader>
-      <SidebarContent className="p-0">
+      <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
@@ -133,7 +133,7 @@ export default function DashboardSidebar() {
                     {semesterSubjects[sem].map((subject) => (
                       <button
                         key={subject}
-                        className="py-1 text-left text-xs text-sidebar-foreground/60 hover:text-sidebar-foreground"
+                        className="rounded-md px-2 py-1 text-left text-xs text-sidebar-foreground/60 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
                       >
                         {subject}
                       </button>
