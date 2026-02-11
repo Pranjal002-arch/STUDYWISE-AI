@@ -12,6 +12,11 @@ import {
   MessageSquare,
   Sparkles,
   Lightbulb,
+  Presentation,
+  FileText,
+  Code,
+  PenSquare,
+  Calculator,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -43,6 +48,48 @@ const aiTools = [
     href: '/dashboard',
     color: 'text-violet-500',
     bgColor: 'bg-violet-500/10',
+  },
+  {
+    title: 'AI Presentation Maker',
+    description: 'Generate stunning presentations from your notes in seconds.',
+    icon: Presentation,
+    href: '/dashboard/ai-tools',
+    color: 'text-rose-500',
+    bgColor: 'bg-rose-500/10',
+  },
+  {
+    title: 'AI Resume Builder',
+    description:
+      'Craft the perfect resume for your dream job with AI assistance.',
+    icon: FileText,
+    href: '/dashboard/ai-tools',
+    color: 'text-emerald-500',
+    bgColor: 'bg-emerald-500/10',
+  },
+  {
+    title: 'Code Explainer',
+    description:
+      'Understand complex code snippets with simple, AI-generated explanations.',
+    icon: Code,
+    href: '/dashboard/ai-tools',
+    color: 'text-indigo-500',
+    bgColor: 'bg-indigo-500/10',
+  },
+  {
+    title: 'Essay Writer',
+    description: 'Get help with writing essays, from brainstorming to final draft.',
+    icon: PenSquare,
+    href: '/dashboard/ai-tools',
+    color: 'text-pink-500',
+    bgColor: 'bg-pink-500/10',
+  },
+  {
+    title: 'Math Problem Solver',
+    description: 'Solve complex math problems step-by-step with our AI tutor.',
+    icon: Calculator,
+    href: '/dashboard/ai-tools',
+    color: 'text-orange-500',
+    bgColor: 'bg-orange-500/10',
   },
 ];
 
