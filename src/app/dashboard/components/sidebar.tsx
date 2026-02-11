@@ -13,12 +13,6 @@ import {
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import {
   BrainCircuit,
   LogOut,
   MessageSquare,
@@ -141,42 +135,21 @@ export default function DashboardSidebar() {
             <BookOpen />
             Academics
           </SidebarGroupLabel>
-          <Accordion
-            type="single"
-            collapsible
-            defaultValue={`semester-${currentSemester}`}
-            className="w-full px-2"
-          >
+          <SidebarMenu>
             {Object.keys(semesterSubjects).map((sem) => (
-              <AccordionItem
-                key={sem}
-                value={`semester-${sem}`}
-                className="border-none"
-              >
-                <AccordionTrigger
-                  className="py-2 text-sm text-sidebar-foreground/80 hover:text-sidebar-foreground hover:no-underline [&[data-state=open]]:text-sidebar-foreground rounded-md hover:bg-sidebar-accent"
+              <SidebarMenuItem key={sem}>
+                <SidebarMenuButton
                   onClick={() => handleSemesterChange(sem)}
+                  isActive={currentSemester === sem}
+                  className="w-full"
+                  tooltip={`Semester ${sem}`}
                 >
-                  <div className="flex items-center gap-2">
-                    <GraduationCap className="h-4 w-4" />
-                    Semester {sem}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pb-0 pl-7">
-                  <div className="mt-1 flex flex-col gap-1">
-                    {semesterSubjects[sem].map((subject) => (
-                      <button
-                        key={subject}
-                        className="rounded-md px-2 py-1.5 text-left text-xs text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
-                      >
-                        {subject}
-                      </button>
-                    ))}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
+                  <GraduationCap />
+                  <span>Semester {sem}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             ))}
-          </Accordion>
+          </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
       <SidebarSeparator />
