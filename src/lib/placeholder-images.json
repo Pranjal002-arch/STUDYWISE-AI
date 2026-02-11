@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "ai-interviewer",
+      "description": "A friendly cartoon robot for AI interviews",
+      "imageUrl": "https://images.unsplash.com/photo-1658233427331-088df3be7ad5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJ0b29uJTIwcm9ib3R8ZW58MHx8fHwxNzcwODIwOTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon robot"
+    }
+  ]
 }
