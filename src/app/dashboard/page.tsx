@@ -28,7 +28,7 @@ export default function DashboardPage({ searchParams }: DashboardPageProps) {
       </div>
 
       {/* Performance Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="flex aspect-square flex-col items-center justify-center p-4 text-center">
             <Book className="h-8 w-8 text-muted-foreground" />
