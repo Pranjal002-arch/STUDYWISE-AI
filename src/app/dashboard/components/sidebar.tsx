@@ -21,16 +21,25 @@ import {
   LayoutDashboard,
   GraduationCap,
   Settings,
+  ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import semesterSubjects from '@/lib/subjects';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
 export default function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentSemester = searchParams.get('semester') || '1';
+  const [academicsOpen, setAcademicsOpen] = useState(false);
 
   const handleSemesterChange = (semester: string) => {
     const params = new URLSearchParams(searchParams);
@@ -131,25 +140,41 @@ export default function DashboardSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="flex items-center gap-2">
-            <BookOpen />
-            Academics
-          </SidebarGroupLabel>
-          <SidebarMenu>
-            {Object.keys(semesterSubjects).map((sem) => (
-              <SidebarMenuItem key={sem}>
-                <SidebarMenuButton
-                  onClick={() => handleSemesterChange(sem)}
-                  isActive={currentSemester === sem}
-                  className="w-full"
-                  tooltip={`Semester ${sem}`}
-                >
-                  <GraduationCap />
-                  <span>Semester {sem}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          <Collapsible open={academicsOpen} onOpenChange={setAcademicsOpen}>
+            <CollapsibleTrigger asChild>
+              <SidebarMenuButton className="w-full justify-between">
+                <div className="flex items-center gap-2">
+                  <BookOpen />
+                  <span>Academics</span>
+                </div>
+                <ChevronRight
+                  className={cn(
+                    'h-4 w-4 transition-transform',
+                    academicsOpen && 'rotate-90'
+                  )}
+                />
+              </SidebarMenuButton>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div className="pl-7 pt-1">
+                <SidebarMenu>
+                  {Object.keys(semesterSubjects).map(sem => (
+                    <SidebarMenuItem key={sem}>
+                      <SidebarMenuButton
+                        onClick={() => handleSemesterChange(sem)}
+                        isActive={currentSemester === sem}
+                        className="w-full"
+                        tooltip={`Semester ${sem}`}
+                      >
+                        <GraduationCap />
+                        <span>Semester {sem}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
         </SidebarGroup>
       </SidebarContent>
       <SidebarSeparator />
