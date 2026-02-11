@@ -1,5 +1,6 @@
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import DashboardSidebar from './components/sidebar';
+import FloatingChatbot from './components/floating-chatbot';
 
 export default function DashboardLayout({
   children,
@@ -11,7 +12,10 @@ export default function DashboardLayout({
       <Sidebar>
         <DashboardSidebar />
       </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        {children}
+        <FloatingChatbot />
+      </SidebarInset>
     </SidebarProvider>
   );
 }

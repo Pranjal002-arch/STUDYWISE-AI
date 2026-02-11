@@ -9,7 +9,6 @@ import {
 import { Button } from '@/components/ui/button';
 import {
   ArrowRight,
-  MessageSquare,
   Sparkles,
   Lightbulb,
   Presentation,
@@ -22,15 +21,6 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const aiTools = [
-  {
-    title: 'AI Chatbot',
-    description:
-      'Ask questions and get instant answers from our AI assistant on any subject.',
-    icon: MessageSquare,
-    href: '/dashboard/chatbot',
-    color: 'text-sky-500',
-    bgColor: 'bg-sky-500/10',
-  },
   {
     title: 'Interview Readiness',
     description:

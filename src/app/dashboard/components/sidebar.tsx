@@ -138,21 +138,6 @@ export default function DashboardSidebar() {
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
-                      isActive={isActive('/dashboard/chatbot')}
-                      tooltip="AI Chatbot"
-                    >
-                      <Link
-                        href={`/dashboard/chatbot?${searchParams.toString()}`}
-                        className="w-full"
-                      >
-                        <MessageSquare />
-                        <span>AI Chatbot</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      asChild
                       isActive={isActive('/dashboard/interview')}
                       tooltip="Interview Readiness"
                     >
