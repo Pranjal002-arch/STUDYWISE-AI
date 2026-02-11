@@ -25,7 +25,8 @@ import {
   Sparkles,
   BookOpen,
   LayoutDashboard,
-  GraduationCap
+  GraduationCap,
+  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -43,6 +44,11 @@ export default function DashboardSidebar() {
     router.push(`${pathname}?${params.toString()}`);
   };
 
+  const isActive = (path: string) => {
+    if (path === '/dashboard' && pathname !== '/dashboard') return false;
+    return pathname.startsWith(path);
+  };
+
   return (
     <>
       <SidebarHeader className="border-b border-sidebar-border">
@@ -53,12 +59,31 @@ export default function DashboardSidebar() {
           </div>
         </div>
       </SidebarHeader>
+
+      <div className="p-2">
+        <div className="flex cursor-pointer items-center gap-3 rounded-lg p-3 transition-colors hover:bg-sidebar-accent">
+          <Avatar className="h-10 w-10 border-2 border-primary">
+            <AvatarImage src="https://github.com/shadcn.png" alt="@student" />
+            <AvatarFallback>S</AvatarFallback>
+          </Avatar>
+          <div className="overflow-hidden">
+            <div className="truncate font-semibold text-sidebar-foreground">
+              Student User
+            </div>
+            <div className="truncate text-xs text-sidebar-foreground/70">
+              student.user@example.com
+            </div>
+          </div>
+        </div>
+      </div>
+      <SidebarSeparator className="my-0" />
+
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              isActive={pathname === '/dashboard'}
+              isActive={isActive('/dashboard')}
               tooltip="Dashboard"
             >
               <Link
@@ -71,6 +96,7 @@ export default function DashboardSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
+
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center gap-2">
             <Sparkles />
@@ -80,7 +106,7 @@ export default function DashboardSidebar() {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === '/dashboard/chatbot'}
+                isActive={isActive('/dashboard/chatbot')}
                 tooltip="AI Chatbot"
               >
                 <Link
@@ -95,7 +121,7 @@ export default function DashboardSidebar() {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === '/dashboard/interview'}
+                isActive={isActive('/dashboard/interview')}
                 tooltip="Interview Readiness"
               >
                 <Link
@@ -122,18 +148,22 @@ export default function DashboardSidebar() {
             className="w-full px-2"
           >
             {Object.keys(semesterSubjects).map((sem) => (
-              <AccordionItem key={sem} value={`semester-${sem}`} className="border-none">
+              <AccordionItem
+                key={sem}
+                value={`semester-${sem}`}
+                className="border-none"
+              >
                 <AccordionTrigger
                   className="py-2 text-sm text-sidebar-foreground/80 hover:text-sidebar-foreground hover:no-underline [&[data-state=open]]:text-sidebar-foreground rounded-md hover:bg-sidebar-accent"
                   onClick={() => handleSemesterChange(sem)}
                 >
-                  <div className='flex items-center gap-2'>
+                  <div className="flex items-center gap-2">
                     <GraduationCap className="h-4 w-4" />
                     Semester {sem}
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-0 pl-7">
-                  <div className="flex flex-col gap-1 mt-1">
+                  <div className="mt-1 flex flex-col gap-1">
                     {semesterSubjects[sem].map((subject) => (
                       <button
                         key={subject}
@@ -153,12 +183,15 @@ export default function DashboardSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Profile">
-              <Avatar className="h-7 w-7">
-                <AvatarImage src="https://github.com/shadcn.png" alt="@student" />
-                <AvatarFallback>S</AvatarFallback>
-              </Avatar>
-              <span>Student User</span>
+            <SidebarMenuButton
+              asChild
+              tooltip="Settings"
+              isActive={isActive('/dashboard/settings')}
+            >
+              <Link href="/dashboard/settings">
+                <Settings />
+                <span>Settings</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
