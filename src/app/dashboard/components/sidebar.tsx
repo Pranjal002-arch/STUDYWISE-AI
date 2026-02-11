@@ -19,12 +19,13 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import {
-  BarChart2,
   BrainCircuit,
   LogOut,
   MessageSquare,
   Sparkles,
   BookOpen,
+  LayoutDashboard,
+  GraduationCap
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -44,10 +45,10 @@ export default function DashboardSidebar() {
 
   return (
     <>
-      <SidebarHeader>
-        <div className="flex items-center gap-3 p-4">
-          <BrainCircuit className="h-10 w-10 text-primary" />
-          <div className="text-2xl font-bold tracking-tighter text-sidebar-foreground">
+      <SidebarHeader className="border-b border-sidebar-border">
+        <div className="flex h-16 items-center gap-3 px-4">
+          <BrainCircuit className="h-9 w-9 text-primary" />
+          <div className="text-xl font-bold tracking-tighter text-sidebar-foreground">
             StudyWise
           </div>
         </div>
@@ -64,7 +65,7 @@ export default function DashboardSidebar() {
                 href={`/dashboard?${searchParams.toString()}`}
                 className="w-full"
               >
-                <BarChart2 />
+                <LayoutDashboard />
                 <span>Dashboard</span>
               </Link>
             </SidebarMenuButton>
@@ -73,7 +74,7 @@ export default function DashboardSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center gap-2">
             <Sparkles />
-            AI Analytics
+            AI Tools
           </SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -123,17 +124,20 @@ export default function DashboardSidebar() {
             {Object.keys(semesterSubjects).map((sem) => (
               <AccordionItem key={sem} value={`semester-${sem}`} className="border-none">
                 <AccordionTrigger
-                  className="py-2 text-sm text-sidebar-foreground/80 hover:text-sidebar-foreground hover:no-underline [&[data-state=open]]:text-sidebar-foreground"
+                  className="py-2 text-sm text-sidebar-foreground/80 hover:text-sidebar-foreground hover:no-underline [&[data-state=open]]:text-sidebar-foreground rounded-md hover:bg-sidebar-accent"
                   onClick={() => handleSemesterChange(sem)}
                 >
-                  Semester {sem}
+                  <div className='flex items-center gap-2'>
+                    <GraduationCap className="h-4 w-4" />
+                    Semester {sem}
+                  </div>
                 </AccordionTrigger>
-                <AccordionContent className="pb-0 pl-4">
-                  <div className="flex flex-col gap-1">
+                <AccordionContent className="pb-0 pl-7">
+                  <div className="flex flex-col gap-1 mt-1">
                     {semesterSubjects[sem].map((subject) => (
                       <button
                         key={subject}
-                        className="rounded-md px-2 py-1 text-left text-xs text-sidebar-foreground/60 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                        className="rounded-md px-2 py-1.5 text-left text-xs text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
                       >
                         {subject}
                       </button>
