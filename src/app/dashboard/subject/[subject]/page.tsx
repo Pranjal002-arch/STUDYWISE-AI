@@ -72,7 +72,9 @@ export default function SubjectPage() {
         <CardContent className="space-y-3">
           {modules.map((module, index) => (
             <Link
-              href="#"
+              href={`/dashboard/subject/${encodeURIComponent(
+                subjectName
+              )}/${encodeURIComponent(module.name)}`}
               key={index}
               className="group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-sm"
             >
