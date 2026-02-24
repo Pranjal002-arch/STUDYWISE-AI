@@ -12,7 +12,6 @@ import {
   FileText,
   HelpCircle,
   Map,
-  Video,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -26,11 +25,6 @@ export default function SubjectPage() {
       name: 'Roadmap',
       description: 'The complete study plan for the subject.',
       icon: Map,
-    },
-    {
-      name: 'Video Lectures',
-      description: 'Watch videos as per the roadmap.',
-      icon: Video,
     },
     {
       name: 'Previous Year Questions',
@@ -49,14 +43,14 @@ export default function SubjectPage() {
     },
   ];
 
-  const subjectsWithFourModules = [
+  const subjectsWithThreeModules = [
     'Engineering Physics',
     'Engineering Chemistry',
     'Engineering Mathematics I',
   ];
 
-  const modules = subjectsWithFourModules.includes(subjectName)
-    ? allModules.slice(0, 4)
+  const modules = subjectsWithThreeModules.includes(subjectName)
+    ? allModules.slice(0, 3)
     : allModules;
 
   return (
