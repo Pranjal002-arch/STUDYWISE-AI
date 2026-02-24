@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParams } from 'next/navigation';
-import RoadmapContent from './roadmap-content';
+import RoadmapContent from '../roadmap-content';
 
 export default function ModulePage() {
   const params = useParams();
