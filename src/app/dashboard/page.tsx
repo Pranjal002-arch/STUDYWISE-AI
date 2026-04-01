@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   BarChart,
@@ -14,14 +15,9 @@ import { Button } from '@/components/ui/button';
 import semesterSubjects from '@/lib/subjects';
 import Link from 'next/link';
 
-type DashboardPageProps = {
-  searchParams?: {
-    semester?: string;
-  };
-};
-
-export default function DashboardPage({ searchParams }: DashboardPageProps) {
-  const semester = searchParams?.semester || '1';
+export default function DashboardPage() {
+  const searchParams = useSearchParams();
+  const semester = searchParams.get('semester') || '1';
   const subjects = semesterSubjects[semester] || [];
 
   return (
