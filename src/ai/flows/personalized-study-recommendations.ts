@@ -48,7 +48,7 @@ Student Performance Data: {{{performanceData}}}
 Selected Subjects: {{#each selectedSubjects}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
 Current Subject: {{{currentSubject}}}
 
-Provide a list of study recommendations, and explain your reasoning. Recommendations should be specific topics or areas to focus on within the selected subjects.`,
+Provide a list of 5-7 concise study recommendations (topic names only, 2-4 words each), and explain your reasoning. Recommendations should be specific topics or areas to focus on within the selected subjects that are highly relevant to the student's current needs.`,
 });
 
 const personalizedRecommendationsFlow = ai.defineFlow(
@@ -58,7 +58,21 @@ const personalizedRecommendationsFlow = ai.defineFlow(
     outputSchema: PersonalizedRecommendationsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      return output!;
+    } catch (error) {
+      console.error('Failed to generate personalized recommendations:', error);
+      return {
+        recommendations: [
+          'Review core concepts',
+          'Practice basic problems',
+          'Summarize latest lessons',
+          'Organize study materials',
+          'Take a short break'
+        ],
+        reasoning: 'AI flow encountered an issue. Providing general study recommendations based on best practices.'
+      };
+    }
   }
 );

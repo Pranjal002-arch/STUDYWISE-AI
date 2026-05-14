@@ -1,0 +1,13 @@
+   ▲ Next.js 15.5.9 (Turbopack)
+   - Local:        http://localhost:9003
+   - Network:      http://10.13.66.4:9003
+   - Environments: .env
+
+ ✓ Starting...
+Creating turbopack project {
+  dir: 'C:\\Users\\PRANJALISINGH\\Downloads\\project (1)',
+  testMode: true
+}
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 1016ms
+ ✓ Ready in 6.2s

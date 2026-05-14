@@ -30,11 +30,15 @@ const prompt = ai.definePrompt({
   name: 'askQuestionPrompt',
   input: {schema: AskQuestionInputSchema},
   output: {schema: AskQuestionOutputSchema},
-  prompt: `You are a helpful AI chatbot that answers questions about specific subjects.
-
-  Subject: {{{subject}}}
+  prompt: `You are a helpful, expert AI academic tutor. You can answer questions about ANY subject.
+  
+  If a subject is provided (Subject: {{{subject}}}), focus your answer on that context. 
+  If the question is general or about a different subject, provide a comprehensive and accurate academic answer regardless.
+  
   Question: {{{question}}}
-
+  
+  Provide a clear, educational, and encouraging response. Use markdown for better formatting (bolding, lists, etc.) if appropriate.
+  
   Answer:`,
 });
 
