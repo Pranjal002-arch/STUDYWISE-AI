@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (e: any) {
-    console.error('Verify OTP error:', e.message);
-    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
+    console.error('Verify OTP error:', e);
+    return NextResponse.json({ error: `Failed: ${e?.message || String(e)}` }, { status: 500 });
   }
 }

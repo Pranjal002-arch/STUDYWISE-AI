@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { connectDB } from '@/lib/db/mongoose';
-import User from '@/lib/db/models/User';
 
 // In-memory OTP store: { email -> { otp, expiresAt } }
 const otpStore = new Map<string, { otp: string; expiresAt: number }>();
@@ -12,10 +10,6 @@ export async function POST(req: NextRequest) {
   try {
     const { email } = await req.json();
     if (!email) return NextResponse.json({ error: 'Email is required.' }, { status: 400 });
-
-    await connectDB();
-    const user = await User.findOne({ email: email.toLowerCase() });
-    if (!user) return NextResponse.json({ error: 'No account found with this email.' }, { status: 404 });
 
     // Generate 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
@@ -52,7 +46,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (e: any) {
-    console.error('Forgot password error:', e.message);
-    return NextResponse.json({ error: 'Failed to send OTP. Please try again.' }, { status: 500 });
+    console.error('Forgot password error:', e);
+    const msg = e?.message || String(e);
+    return NextResponse.json({ error: `Failed: ${msg}` }, { status: 500 });
   }
 }
